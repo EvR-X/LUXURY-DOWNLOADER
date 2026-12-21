@@ -1,83 +1,54 @@
+<div align="center">
+
 # ✦ Luxury Downloader
 
-<p align="center">
-  <a href="https://github.com/EvR-X/LUXURY-DOWNLOADER/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/EvR-X/LUXURY-DOWNLOADER?style=for-the-badge" alt="License">
-  </a>
-  <img src="https://img.shields.io/badge/version-2.6.4-blue?style=for-the-badge" alt="Version 2.6.4">
-</p>
+**A CLI installer for Debian, Ubuntu & Arch Linux.**
 
-> **A unified CLI installer for Debian, Ubuntu, and Arch Linux.**
->
-> Install applications, drivers, firmware, and terminal utilities through a clean, organized menu.
+[![Version](https://img.shields.io/badge/version-2.6.4-5865F2?style=flat-square)](https://github.com/EvR-X/LUXURY-DOWNLOADER/releases)
+[![License](https://img.shields.io/github/license/EvR-X/LUXURY-DOWNLOADER?style=flat-square)](https://github.com/EvR-X/LUXURY-DOWNLOADER/blob/main/LICENSE)
+
+</div>
 
 ---
-
-## Overview
-
-**Luxury Downloader** is a command-line tool designed to simplify software installation and system management on Linux.
-
-It automatically detects your distribution, system family, and architecture, then provides a centralized interface for installing and managing supported software.
-
-The interface is intentionally simple: a compact main menu with dedicated sections for applications, utilities, drivers, AUR helpers, and software removal.
 
 ## Features
 
 ### Applications
+Installs desktop applications, including:
 
-Install a selection of desktop applications, including:
-
-- Brave Origin
-- Thunderbird
-- LibreWolf
-- VLC
-- LibreOffice
-- MPV
-- RetroArch
-- And more
+`Brave Origin` · `Thunderbird` · `LibreWolf` · `VLC` · `LibreOffice` · `MPV` · `RetroArch` · `And more`
 
 ### Terminal Utilities
+Provides command-line tools such as:
 
-Access a collection of command-line tools, such as:
-
-- btop
-- htop
-- Fastfetch
-- Cava
-- And more
+`btop` · `htop` · `Fastfetch` · `Cava` · `And more`
 
 ### Drivers & Firmware
+- GPU and CPU drivers.
+- Firmware packages.
+- NVIDIA Open, DKMS, and legacy drivers on Arch Linux.
 
-- Installs GPU and CPU drivers.
-- Installs firmware packages.
-- Supports NVIDIA Open, DKMS, and legacy drivers on Arch Linux.
-
-### Arch Linux Support
-
-- Sets up AUR helpers.
-- Supports both **Yay** and **Paru**.
+### AUR Helpers
+- Automatic setup of AUR helpers.
+- Supports **Yay** and **Paru**.
 
 ### Ubuntu Integration
-
-- Installs and configures **Bazaar** on supported Ubuntu systems.
+- Installs and configures Bazaar on supported Ubuntu systems.
 
 ### Software Management
+- Tracks software installed through Luxury.
+- Uninstalls tracked applications and utilities.
+- Supports tracked source builds with rollback and cleanup.
 
-- Safely tracks software installed through Luxury Downloader.
-- Allows tracked applications and utilities to be uninstalled.
-- Supports tracked source builds.
-- Includes rollback and cleanup for supported source builds.
-
-### System & Tool Updates
-
-- Updates the Linux system.
+### System Updates
+- Updates the system.
 - Updates Luxury Downloader itself.
 
 ---
 
 ## Interface
 
-The main menu stays intentionally short, keeping the most important options accessible without overwhelming the user.
+A compact main menu keeps navigation simple, while dedicated pages organize applications, utilities, drivers, and management options.
 
 ```text
 ╭──────────────────────────────────────────────────╮
@@ -94,3 +65,24 @@ X.Y.Z · Ubuntu 26.04.1 LTS · debian · x86_64
   [7] Uninstall [Apps/Utilities]
 
   [Q] Exit
+```
+
+App and utility menus share the installer's internal registries, keeping available options synchronized with supported software.
+
+---
+
+## Installation
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EvR-X/LUXURY-DOWNLOADER/main/luxury.sh | bash
+```
+
+## Commands
+
+| Command | Description |
+|:--|:--|
+| `luxury` | Open the main menu |
+| `luxury update` | Update Luxury Downloader |
+| `luxury uninstall` | Remove Luxury Downloader |
+| `luxury --version` | Show the current version |
+| `luxury --help` | Show help information |
