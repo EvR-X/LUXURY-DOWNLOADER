@@ -30,7 +30,7 @@
 
 set -u
 
-VERSION="2.6.4"
+VERSION="2.6.5"
 LUXURY_TITLE="Luxury Downloader"
 INSTALL_PATH="/usr/local/bin/luxury"
 REPO="EvR-X/LUXURY-DOWNLOADER"
@@ -274,6 +274,7 @@ ubuntu_version_from_codename() {
         plucky)   printf '25.04' ;;
         questing) printf '25.10' ;;
         resolute) printf '26.04' ;;
+        stonking) printf '26.10' ;;
     esac
 }
 
@@ -1154,7 +1155,7 @@ check_for_updates() {
     temp="$(mktemp)"
     register_cleanup "$temp"
 
-    if ! download_remote_script "$temp" 2>/dev/null; then
+    if ! download_remote_script "$temp" >/dev/null 2>&1; then
         print_warn "Could not check for Luxury Downloader updates right now. Continuing."
         rm -f "$temp"
         return 0
@@ -2839,9 +2840,36 @@ install_nvidia_debian() {
     fi
 }
 
+# Debian ships the blobs Ubuntu calls "linux-firmware" as separate firmware-*
+# packages (component non-free-firmware). Installs the first candidate APT knows.
+# install_first_apt_package <name> <package...>
+install_first_apt_package() {
+    local name="$1"
+    local package
+    shift
+
+    ensure_apt_synced || return 1
+
+    for package in "$@"; do
+        if is_installed "$package" || apt_has_package "$package"; then
+            install_apt_package "$package" "$name"
+            return $?
+        fi
+    done
+
+    print_err "No APT package found for ${name} (tried: $*)."
+    print_hint "On Debian, firmware lives in the 'non-free-firmware' component: enable it in your APT sources, run 'sudo apt update' and try again."
+    return 1
+}
+
 install_amd_gpu_debian() {
     install_apt_package "mesa-vulkan-drivers" "Mesa Vulkan Drivers" || return 1
-    install_apt_package "linux-firmware" "Linux Firmware"
+
+    if [[ "$DISTRO_FLAVOR" == "ubuntu" ]]; then
+        install_apt_package "linux-firmware" "Linux Firmware"
+    else
+        install_first_apt_package "AMD GPU firmware" "firmware-amd-graphics" "linux-firmware"
+    fi
 }
 
 install_amd_cpu_debian() {
@@ -2854,7 +2882,12 @@ install_amd_cpu_debian() {
 
 install_intel_gpu_debian() {
     install_apt_package "mesa-vulkan-drivers" "Mesa Vulkan Drivers" || return 1
-    install_apt_package "linux-firmware" "Linux Firmware"
+
+    if [[ "$DISTRO_FLAVOR" == "ubuntu" ]]; then
+        install_apt_package "linux-firmware" "Linux Firmware"
+    else
+        install_first_apt_package "Intel GPU firmware" "firmware-intel-graphics" "firmware-misc-nonfree" "linux-firmware"
+    fi
 }
 
 install_intel_cpu_debian() {
@@ -2866,7 +2899,11 @@ install_intel_cpu_debian() {
 }
 
 install_firmware_debian() {
-    install_apt_package "linux-firmware" "Linux Firmware"
+    if [[ "$DISTRO_FLAVOR" == "ubuntu" ]]; then
+        install_apt_package "linux-firmware" "Linux Firmware"
+    else
+        install_first_apt_package "Linux Firmware" "firmware-linux" "linux-firmware"
+    fi
 }
 
 install_firmware_arch() {
@@ -4766,7 +4803,9 @@ main() {
 
     # The only way to install Luxury is the official first-time setup
     # command (curl | bash). Once installed, plain `luxury` opens the UI.
-    if [[ ! -f "$INSTALL_PATH" ]]; then
+    # Running that same command again (stdin is the pipe, not a terminal)
+    # reinstalls/updates instead of opening a menu that cannot read input.
+    if [[ ! -f "$INSTALL_PATH" || ! -t 0 ]]; then
         bootstrap_install || return $?
         return 0
     fi
