@@ -52,7 +52,7 @@ A compact main menu keeps navigation simple, while dedicated pages organize appl
 
 ```text
 ╭──────────────────────────────────────────────────╮
-│              ✦ Luxury Downloader                 │
+│              ✦ Luxury Downloader                                                  │
 ╰──────────────────────────────────────────────────╯
 X.Y.Z · Ubuntu 26.04.1 LTS · debian · x86_64
 
